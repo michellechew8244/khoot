@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solid Xpress Academy — Learn. Play. Improve. Grow.</title>
+  <meta name="description" content="Internal training academy for Solid Xpress M Sdn Bhd — gamified logistics learning." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- App mounts here -->
+  <div id="app"></div>
+
+  <!-- Global overlays -->
+  <div id="toast-stack" class="toast-stack"></div>
+  <div id="modal-root"></div>
+
+  <!--
+    Load order matters (classic scripts share a global `SXA` namespace so the
+    app runs directly from the file system with no build step or server).
+      1. seed      — sample data (departments, courses, questions, users…)
+      2. store     — localStorage data layer mirroring the 25-table schema
+      3. ui        — shared components (toast, modal, icons, csv, charts)
+      4. filestore — IndexedDB blob storage for uploaded training materials
+      5. pages     — page renderers for every route
+      6. live      — live quiz game engine
+      7. materials — Training Material Upload Module (pages + logic)
+      8. app       — auth, router and bootstrap (must load last)
+  -->
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/filestore.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
